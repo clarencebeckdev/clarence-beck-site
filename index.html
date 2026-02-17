@@ -1,0 +1,544 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Clarence Beck</title>
+  <style>
+    :root {
+      --bg: #050816;
+      --bg-card: #0f172a;
+      --accent: #38bdf8;
+      --accent-soft: rgba(56,189,248,0.15);
+      --text-main: #e5e7eb;
+      --text-muted: #9ca3af;
+      --border-subtle: rgba(148,163,184,0.35);
+      --code-bg: #020617;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      min-height: 100vh;
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "SF Pro Text", sans-serif;
+      background: radial-gradient(circle at top, #0f172a 0, #020617 55%, #000 100%);
+      color: var(--text-main);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 24px;
+    }
+
+    .shell {
+      width: 100%;
+      max-width: 880px;
+      background: radial-gradient(circle at top left, rgba(56,189,248,0.12), transparent 55%),
+                  radial-gradient(circle at bottom right, rgba(139,92,246,0.12), transparent 55%),
+                  #020617;
+      border-radius: 24px;
+      border: 1px solid rgba(148,163,184,0.35);
+      box-shadow: 0 22px 60px rgba(15,23,42,0.95);
+      overflow: hidden;
+      backdrop-filter: blur(16px);
+    }
+
+    .chrome {
+      display: flex;
+      align-items: center;
+      padding: 10px 14px;
+      background: radial-gradient(circle at top left, rgba(248,250,252,0.1), transparent 55%),
+                  #020617;
+      border-bottom: 1px solid rgba(148,163,184,0.35);
+    }
+
+    .dots {
+      display: flex;
+      gap: 6px;
+      margin-right: 10px;
+    }
+
+    .dot {
+      width: 11px;
+      height: 11px;
+      border-radius: 999px;
+    }
+
+    .dot.red { background: #f97373; }
+    .dot.amber { background: #facc15; }
+    .dot.green { background: #4ade80; }
+
+    .title-bar {
+      flex: 1;
+      text-align: center;
+      font-size: 13px;
+      color: var(--text-muted);
+    }
+
+    .content {
+      display: grid;
+      grid-template-columns: minmax(0, 1.05fr) minmax(0, 0.95fr);
+      gap: 22px;
+      padding: 22px 22px 24px;
+    }
+
+    @media (max-width: 780px) {
+      body {
+        padding: 12px;
+      }
+      .shell {
+        border-radius: 18px;
+      }
+      .content {
+        grid-template-columns: minmax(0, 1fr);
+      }
+    }
+
+    .card {
+      background: linear-gradient(135deg, rgba(15,23,42,0.98), rgba(15,23,42,0.92));
+      border-radius: 18px;
+      padding: 18px 18px 16px;
+      border: 1px solid var(--border-subtle);
+      box-shadow: 0 18px 40px rgba(15,23,42,0.95);
+    }
+
+    .card + .card {
+      margin-top: 14px;
+    }
+
+    .pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 3px 10px 4px;
+      border-radius: 999px;
+      font-size: 11px;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      background: rgba(15,23,42,0.9);
+      border: 1px solid rgba(148,163,184,0.3);
+      color: var(--text-muted);
+    }
+
+    .pill-dot {
+      width: 6px;
+      height: 6px;
+      border-radius: 999px;
+      background: #22c55e;
+      box-shadow: 0 0 0 4px rgba(34,197,94,0.2);
+    }
+
+    h1 {
+      margin: 10px 0 6px;
+      font-size: 24px;
+      letter-spacing: 0.02em;
+    }
+
+    .subtitle {
+      font-size: 13px;
+      color: var(--text-muted);
+      margin-bottom: 18px;
+    }
+
+    .badge-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-bottom: 14px;
+    }
+
+    .badge {
+      font-size: 11px;
+      padding: 3px 9px 4px;
+      border-radius: 999px;
+      border: 1px solid rgba(148,163,184,0.4);
+      color: var(--text-muted);
+      background: rgba(15,23,42,0.9);
+    }
+
+    .badge.accent {
+      border-color: rgba(56,189,248,0.9);
+      background: radial-gradient(circle at top left, rgba(56,189,248,0.22), transparent 60%),
+                  rgba(15,23,42,0.96);
+      color: #e0f2fe;
+    }
+
+    .section-label {
+      font-size: 11px;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--text-muted);
+      margin-bottom: 10px;
+    }
+
+    .body-text {
+      font-size: 13px;
+      line-height: 1.55;
+      color: var(--text-main);
+    }
+
+    .body-text strong {
+      color: #e5e7eb;
+      font-weight: 600;
+    }
+
+    .body-text p {
+      margin: 0 0 9px;
+    }
+
+    .body-text p:last-child {
+      margin-bottom: 0;
+    }
+
+    .list {
+      margin: 0;
+      padding-left: 16px;
+      font-size: 13px;
+      color: var(--text-main);
+    }
+
+    .list li {
+      margin-bottom: 4px;
+    }
+
+    .list li:last-child {
+      margin-bottom: 0;
+    }
+
+    .stack-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 6px;
+      margin-top: 4px;
+    }
+
+    .stack-item {
+      font-size: 11px;
+      padding: 5px 8px 6px;
+      border-radius: 10px;
+      border: 1px solid rgba(148,163,184,0.4);
+      background: rgba(15,23,42,0.96);
+      color: var(--text-muted);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .stack-item span {
+      font-weight: 500;
+      color: #e5e7eb;
+    }
+
+    .stack-item small {
+      font-size: 10px;
+      opacity: 0.7;
+    }
+
+    .quote {
+      position: relative;
+      padding: 10px 10px 9px;
+      border-radius: 12px;
+      background: radial-gradient(circle at top left, rgba(56,189,248,0.2), transparent 60%), var(--accent-soft);
+      border: 1px solid rgba(56,189,248,0.55);
+      font-size: 12px;
+      color: #e0f2fe;
+      margin-top: 8px;
+    }
+
+    .quote::before {
+      content: """;
+    }
+
+    .note {
+      font-size: 11px;
+      color: var(--text-muted);
+      margin-top: 8px;
+    }
+
+    .right-top {
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .terminal {
+      background: var(--code-bg);
+      border-radius: 14px;
+      border: 1px solid rgba(15,23,42,1);
+      padding: 10px 11px 10px;
+      font-family: SFMono-Regular, ui-monospace, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace;
+      font-size: 12px;
+      color: var(--text-main);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .terminal::before {
+      content: "about-clarence.sh";
+      position: absolute;
+      top: 4px;
+      right: 10px;
+      font-size: 10px;
+      color: var(--text-muted);
+      opacity: 0.9;
+    }
+
+    .term-line {
+      line-height: 1.5;
+      white-space: pre-wrap;
+    }
+
+    .term-prompt {
+      color: #4ade80;
+    }
+
+    .term-key {
+      color: #60a5fa;
+    }
+
+    .term-value {
+      color: #e5e7eb;
+    }
+
+    .term-comment {
+      color: #6b7280;
+    }
+
+    .pill-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-top: 8px;
+    }
+
+    .pill-small {
+      font-size: 10px;
+      padding: 3px 8px 3px;
+      border-radius: 999px;
+      background: rgba(15,23,42,0.9);
+      border: 1px solid rgba(148,163,184,0.4);
+      color: var(--text-muted);
+    }
+
+    .links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 8px;
+    }
+
+    .link-btn {
+      font-size: 12px;
+      padding: 5px 10px 6px;
+      border-radius: 999px;
+      border: 1px solid rgba(148,163,184,0.5);
+      background: rgba(15,23,42,0.9);
+      color: #e5e7eb;
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .link-btn span {
+      font-size: 13px;
+    }
+
+    .link-btn.primary {
+      border-color: rgba(56,189,248,0.9);
+      background: radial-gradient(circle at top left, rgba(56,189,248,0.2), transparent 60%), rgba(15,23,42,0.98);
+      color: #e0f2fe;
+    }
+
+    .link-label {
+      font-size: 11px;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--text-muted);
+      margin-bottom: 5px;
+    }
+
+    .timeline {
+      border-left: 1px solid rgba(148,163,184,0.55);
+      padding-left: 12px;
+      margin-top: 4px;
+    }
+
+    .tl-item {
+      margin-bottom: 7px;
+    }
+
+    .tl-year {
+      font-size: 11px;
+      text-transform: uppercase;
+      letter-spacing: 0.16em;
+      color: var(--text-muted);
+      margin-bottom: 1px;
+    }
+
+    .tl-role {
+      font-size: 13px;
+      color: #e5e7eb;
+      margin-bottom: 1px;
+    }
+
+    .tl-note {
+      font-size: 12px;
+      color: var(--text-muted);
+    }
+  </style>
+</head>
+<body>
+  <main class="shell">
+    <header class="chrome">
+      <div class="dots">
+        <div class="dot red"></div>
+        <div class="dot amber"></div>
+        <div class="dot green"></div>
+      </div>
+      <div class="title-bar">~/people/clarence-beck.html</div>
+    </header>
+
+    <section class="content">
+      <section>
+        <article class="card">
+          <div class="pill">
+            <span class="pill-dot"></span>
+            <span>Available for interesting problems</span>
+          </div>
+
+          <h1>Clarence Beck</h1>
+          <div class="subtitle">Developer, systems tinkerer, and quiet collaborator.</div>
+
+          <div class="badge-row">
+            <span class="badge accent">build fast, refactor thoughtfully</span>
+            <span class="badge">minimal meetings, maximum shipped work</span>
+            <span class="badge">remote-first • async-friendly</span>
+          </div>
+
+          <div class="section-label">About</div>
+          <div class="body-text">
+            <p>
+              I'm a developer who likes turning loosely-defined ideas into working systems, then
+              tightening the feedback loops until shipping feels boring in the best way.
+            </p>
+            <p>
+              My happy place is somewhere between <strong>infrastructure and product</strong>:
+              building small, composable services and tools that make it easier for everyone else
+              on the team to move faster without breaking everything.
+            </p>
+          </div>
+
+          <div class="quote">
+            "I like code that reads like someone cared about the next person who would touch it."
+          </div>
+        </article>
+
+        <article class="card">
+          <div class="section-label">Stack & tendencies</div>
+          <div class="stack-grid">
+            <div class="stack-item">
+              <span>TypeScript / Node</span>
+              <small>APIs, CLIs, glue</small>
+            </div>
+            <div class="stack-item">
+              <span>Python</span>
+              <small>scripts & data</small>
+            </div>
+            <div class="stack-item">
+              <span>Linux tooling</span>
+              <small>tmux, ssh, git</small>
+            </div>
+            <div class="stack-item">
+              <span>Infra</span>
+              <small>small, composable pieces</small>
+            </div>
+          </div>
+
+          <div class="section-label" style="margin-top: 14px;">I work best when…</div>
+          <ul class="list">
+            <li>There’s a real problem, not just a buzzword to chase.</li>
+            <li>I can automate “the annoying bits” around a workflow.</li>
+            <li>The feedback loop is tight and honest.</li>
+            <li>We care about observability and debuggability from day one.</li>
+          </ul>
+        </article>
+      </section>
+
+      <section>
+        <div class="right-top">
+          <article class="card">
+            <div class="section-label">Personality snapshot</div>
+            <div class="terminal">
+              <div class="term-line term-comment"># describe clarence in one glance</div>
+              <div class="term-line"><span class="term-prompt">clarence@local</span>:<span class="term-key">~$</span> whoami</div>
+              <div class="term-line"><span class="term-key">role</span>=<span class="term-value">"quiet builder, opinionated about tooling"</span></div>
+              <div class="term-line"><span class="term-key">biases</span>=["text over meetings", "scripts over manual", "small tools over giant platforms"]</div>
+              <div class="term-line"><span class="term-key">favorite_loop</span>=<span class="term-value">"tinker → ship → observe → refine"</span></div>
+            </div>
+
+            <div class="pill-row">
+              <span class="pill-small">async > real-time</span>
+              <span class="pill-small">strong opinions, loosely held</span>
+              <span class="pill-small">prefers logs to vibes</span>
+            </div>
+          </article>
+
+          <article class="card">
+            <div class="section-label">Current focus</div>
+            <div class="body-text">
+              <p>
+                Mostly building small, composable tools around automation and developer experience—
+                things that shorten the distance between an idea in a notebook and a working
+                prototype in a repo.
+              </p>
+              <p>
+                I like wiring systems together, sketching architecture in text, and leaving
+                clear traces for whoever comes next.
+              </p>
+            </div>
+
+            <div class="link-label">Elsewhere</div>
+            <div class="links">
+              <a class="link-btn primary" href="https://github.com/clarencebeckdev" target="_blank" rel="noreferrer">
+                <span>↗</span> <span>GitHub</span>
+              </a>
+              <span class="link-btn">
+                <span>▣</span> <span>Terminal + text-first communication</span>
+              </span>
+            </div>
+
+            <p class="note">
+              If you've landed here from a codebase: hi. The best way to understand how I work is to
+              look at commit messages, not about pages.
+            </p>
+          </article>
+
+          <article class="card">
+            <div class="section-label">Rough timeline</div>
+            <div class="timeline">
+              <div class="tl-item">
+                <div class="tl-year">Earlier</div>
+                <div class="tl-role">Breaking and fixing my own side projects</div>
+                <div class="tl-note">Learning by shipping tiny, half-finished tools until patterns emerged.</div>
+              </div>
+              <div class="tl-item">
+                <div class="tl-year">Recently</div>
+                <div class="tl-role">Helping wire systems together</div>
+                <div class="tl-note">Working on glue code, scripts, and infrastructure that quietly make things easier.</div>
+              </div>
+              <div class="tl-item">
+                <div class="tl-year">Now</div>
+                <div class="tl-role">Available as a collaborator</div>
+                <div class="tl-note">If it involves terminals, automation, or weird little workflows, I'm probably interested.</div>
+              </div>
+            </div>
+          </article>
+        </div>
+      </section>
+    </section>
+  </main>
+</body>
+</html>
